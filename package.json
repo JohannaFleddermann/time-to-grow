@@ -12,10 +12,13 @@
     "dev": "tinacms dev -c \"astro dev\"",
     "prebuild": "node scripts/prepare-content.mjs",
     "build": "tinacms build --content=local -c \"astro build\"",
-    "prebuild:local": "node scripts/prepare-content.mjs",
+    "postbuild": "node --env-file-if-exists=.env scripts/verify-tina-admin.mjs",
+    "prebuild:local": "node --env-file-if-exists=.env scripts/verify-tina-admin.mjs --local-build && node scripts/prepare-content.mjs",
     "build:local": "tinacms dev --noWatch -c \"astro build\"",
     "start": "node dist/server/entry.mjs",
-    "deploy": "wrangler deploy"
+    "predeploy": "node --env-file-if-exists=.env scripts/verify-tina-admin.mjs",
+    "deploy": "wrangler deploy",
+    "test:admin": "node --test scripts/verify-tina-admin.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
