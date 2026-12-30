@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const checkout = join(root, '.content');
-const repository = 'https://github.com/jsc3r/time-to-grow-content.git';
+const repository = process.env.CONTENT_REPO_URL || 'https://github.com/JohannaFleddermann/time-to-grow-content.git';
 
 if (!existsSync(join(checkout, '.git'))) {
   const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
